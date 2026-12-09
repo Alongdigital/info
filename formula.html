@@ -1,0 +1,416 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कक्षा 10 गणित सूत्र पुस्तिका (CBSE हिंदी माध्यम) — Along Digital</title>
+  <!-- Google Fonts for crisp Devanagari, Mathematical & Cursive Signature typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            signature: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            royal: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            tealbrand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base & Mathematical Formatting */
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', 'Noto Sans Devanagari', serif;
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 1.03em;
+    }
+
+    /* Stacked Fraction Styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.2px solid #0f172a;
+      padding: 0 4px 1px 4px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0 4px;
+    }
+
+    /* Repeated Diagonal Watermark Overlay (Visible on Screen & Print/PDF) */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      justify-content: space-around;
+      opacity: 0.055;
+    }
+    .watermark-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      letter-spacing: 0.16em;
+      color: #1e3a8a;
+      transform: rotate(-30deg);
+      white-space: nowrap;
+      user-select: none;
+      padding: 3rem 2rem;
+    }
+
+    /* Signature Canvas Touch Prevention */
+    #signatureCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Print & PDF Export Rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet-container {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .chapter-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 12px !important;
+        display: block !important; /* Ensure hidden filtered cards or all cards behave predictably */
+      }
+
+      .chapter-card.is-filtered-out {
+        display: none !important;
+      }
+
+      .watermark-layer {
+        position: fixed !important;
+        inset: 0 !important;
+        opacity: 0.06 !important;
+        z-index: 9999 !important;
+      }
+
+      table th {
+        background-color: #1e3a8a !important;
+        color: #ffffff !important;
+      }
+
+      .sign-off-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Diagonal Semi-Transparent Watermark (Renders on Screen & Every Printed Page) -->
+  <div class="watermark-layer" aria-hidden="true">
+    <span class="watermark-text">ALONG DIGITAL</span>
+    <span class="watermark-text">ALONG DIGITAL</span>
+    <span class="watermark-text">ALONG DIGITAL</span>
+    <span class="watermark-text">ALONG DIGITAL</span>
+    <span class="watermark-text">ALONG DIGITAL</span>
+    <span class="watermark-text">ALONG DIGITAL</span>
+  </div>
+
+  <!-- Top Interactive Control Bar (Hidden When Printing) -->
+  <nav class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand & Title Pill -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-royal-900 to-tealbrand-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            AD
+          </div>
+          <div>
+            <div class="text-xs font-bold tracking-wider text-tealbrand-700 uppercase">Along Digital</div>
+            <div class="text-sm font-bold text-royal-900 leading-tight">कक्षा 10 गणित सूत्र पुस्तिका</div>
+          </div>
+        </div>
+        <!-- Mobile Print Shortcut -->
+        <button onclick="handlePrintPDF()" class="lg:hidden inline-flex items-center gap-1.5 bg-royal-900 hover:bg-royal-800 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          PDF सेव करें
+        </button>
+      </div>
+
+      <!-- Search, Chapter Filter & Action Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Search Input -->
+        <div class="relative flex-1 sm:flex-initial sm:w-52">
+          <input
+            type="text"
+            id="formulaSearch"
+            placeholder="सूत्र या अध्याय खोजें..."
+            class="w-full pl-8 pr-3 py-1.5 text-sm bg-slate-100 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:bg-white transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Chapter Quick-Filter Dropdown -->
+        <select
+          id="chapterFilter"
+          aria-label="अध्याय चुनें"
+          class="flex-1 sm:flex-initial py-1.5 px-2.5 text-sm bg-slate-100 border border-slate-300 rounded-lg text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:bg-white transition"
+        >
+          <option value="all">सभी 11 अध्याय दिखाएँ</option>
+          <option value="ch1">1. वास्तविक संख्याएँ</option>
+          <option value="ch3">3. दो चर वाले रैखिक समीकरण</option>
+          <option value="ch4">4. द्विघात समीकरण</option>
+          <option value="ch5">5. समांतर श्रेढ़ियाँ (AP)</option>
+          <option value="ch7">7. निर्देशांक ज्यामिति</option>
+          <option value="ch8">8. त्रिकोणमिति का परिचय</option>
+          <option value="ch9">9. त्रिकोणमिति के अनुप्रयोग</option>
+          <option value="ch11">11. वृत्तों से संबंधित क्षेत्रफल</option>
+          <option value="ch12">12. पृष्ठीय क्षेत्रफल और आयतन</option>
+          <option value="ch13">13. सांख्यिकी</option>
+          <option value="ch14">14. प्रायिकता</option>
+        </select>
+
+        <!-- Toggle Signature Studio Button -->
+        <button
+          id="toggleSignatureBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 border border-tealbrand-600/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg transition"
+        >
+          <svg class="w-4 h-4 text-tealbrand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          हस्ताक्षर जोड़ें
+        </button>
+
+        <!-- Print / Save as PDF Button -->
+        <button
+          onclick="handlePrintPDF()"
+          type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 bg-royal-900 hover:bg-royal-800 text-white text-sm font-semibold px-4 py-1.5 rounded-lg shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Digital Signature Studio Drawer (Hidden on Print) -->
+    <div id="signatureStudio" class="hidden border-t border-slate-200 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-4 py-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="space-y-2 flex-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-royal-900">डिजिटल हस्ताक्षर विकल्प (Signature Mode)</h3>
+              <button type="button" id="closeStudioBtn" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">✕ बंद करें</button>
+            </div>
+            <p class="text-xs text-slate-600">नीचे दिए गए विकल्पों में से चुनें कि आप दस्तावेज़ के अंत में हस्ताक्षर कैसे दिखाना चाहते हैं:</p>
+
+            <!-- Mode Selector Pills -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-sig-mode="blank" class="sig-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-royal-900 bg-royal-900 text-white transition">
+                1. खाली छोड़ें (प्रिंट के बाद पेन से हस्ताक्षर हेतु)
+              </button>
+              <button type="button" data-sig-mode="type" class="sig-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
+                2. स्टाइलिश नाम टाइप करें
+              </button>
+              <button type="button" data-sig-mode="draw" class="sig-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
+                3. स्क्रीन पर हस्ताक्षर बनाएँ (Draw)
+              </button>
+            </div>
+
+            <!-- Type Mode Input -->
+            <div id="typeSigControls" class="hidden pt-2 flex flex-wrap items-center gap-2">
+              <input
+                type="text"
+                id="typedSignatureInput"
+                value="Shankar Singh Rajput"
+                placeholder="हस्ताक्षर का नाम लिखें..."
+                class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tealbrand-600 w-64"
+              />
+              <span class="text-xs text-slate-500">यह नीचे हस्ताक्षर बॉक्स में लाइव दिखाई देगा।</span>
+            </div>
+
+            <!-- Draw Mode Controls -->
+            <div id="drawSigControls" class="hidden pt-2 space-y-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <canvas id="signatureCanvas" width="280" height="80" class="border-2 border-dashed border-royal-800/40 rounded-lg bg-slate-50"></canvas>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs text-slate-600 font-medium">स्याही (Ink):</span>
+                    <button type="button" data-ink="#1e3a8a" class="ink-btn w-5 h-5 rounded-full bg-royal-900 ring-2 ring-offset-1 ring-royal-900" title="Royal Blue"></button>
+                    <button type="button" data-ink="#0f172a" class="ink-btn w-5 h-5 rounded-full bg-slate-900" title="Black"></button>
+                    <button type="button" data-ink="#0f766e" class="ink-btn w-5 h-5 rounded-full bg-tealbrand-700" title="Teal"></button>
+                  </div>
+                  <button type="button" id="clearCanvasBtn" class="px-3 py-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-md transition">
+                    हस्ताक्षर मिटाएँ (Clear)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Sheet Container -->
+  <main class="sheet-container relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6">
+
+    <!-- Document Masthead -->
+    <header class="bg-white rounded-2xl border border-slate-200 border-t-8 border-t-royal-900 shadow-sm p-5 sm:p-7 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-600/20">
+          CBSE बोर्ड परीक्षा • त्वरित पुनरावृत्ति
+        </span>
+        <span class="text-xs sm:text-sm font-extrabold tracking-widest text-royal-900 uppercase">
+          ALONG DIGITAL
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-royal-900 tracking-tight mb-1.5">
+        कक्षा 10 गणित — संपूर्ण सूत्र पुस्तिका
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        हिंदी माध्यम (NCERT पाठ्यक्रम) • चयनित 11 प्रमुख अध्यायों के सभी सूत्र एवं सरल प्रतीक परिचय
+      </p>
+    </header>
+
+    <!-- Empty Search State Message -->
+    <div id="noResultsMessage" class="hidden bg-white rounded-xl border border-slate-200 p-8 text-center mb-6">
+      <p class="text-base font-bold text-slate-800 mb-1">कोई मेल खाता हुआ सूत्र नहीं मिला</p>
+      <p class="text-sm text-slate-500 mb-3">कृपया दूसरा शब्द खोजें या सभी अध्याय चुनें।</p>
+      <button type="button" onclick="resetFilters()" class="px-4 py-1.5 bg-royal-900 text-white text-xs font-semibold rounded-lg">सभी सूत्र दिखाएँ</button>
+    </div>
+
+    <!-- Chapters Wrapper -->
+    <div id="chaptersContainer" class="space-y-5">
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-chapter="ch1">
+        <div class="bg-gradient-to-r from-royal-900 to-royal-800 px-4 py-2.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-white">1. वास्तविक संख्याएँ (Real Numbers)</h2>
+          <span class="text-xs font-semibold text-royal-100 bg-white/10 px-2.5 py-0.5 rounded-full">अध्याय 1</span>
+        </div>
+        <div class="p-4">
+          <div class="bg-tealbrand-50/80 border-l-4 border-tealbrand-700 px-3 py-2 rounded-r-lg text-xs sm:text-sm text-slate-700 mb-3">
+            <strong class="text-tealbrand-800">संकेत:</strong> <span class="math">a, b</span> = दो धनात्मक पूर्णांक &nbsp;|&nbsp; <span class="math">HCF</span> = महत्तम समापवर्तक (म.स.) &nbsp;|&nbsp; <span class="math">LCM</span> = लघुत्तम समापवर्त्य (ल.स.)
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-royal-900 border-b border-slate-300">
+                  <th class="text-left py-2 px-3 font-bold w-2/5">विषय</th>
+                  <th class="text-left py-2 px-3 font-bold w-3/5">सूत्र</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-800">दो संख्याओं का HCF और LCM संबंध</td>
+                  <td class="py-2 px-3"><span class="math">HCF(a, b) × LCM(a, b) = a × b</span></td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-2 px-3 font-semibold text-slate-800">HCF (म.स.) ज्ञात करने का सूत्र</td>
+                  <td class="py-2 px-3"><span class="math">HCF(a, b) = </span><span class="frac"><span>a × b</span><span>LCM(a, b)</span></span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-800">LCM (ल.स.) ज्ञात करने का सूत्र</td>
+                  <td class="py-2 px-3"><span class="math">LCM(a, b) = </span><span class="frac"><span>a × b</span><span>HCF(a, b)</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-chapter="ch3">
+        <div class="bg-gradient-to-r from-royal-900 to-royal-800 px-4 py-2.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-white">3. दो चर वाले रैखिक समीकरण युग्म (Pair of Linear Equations in Two Variables)</h2>
+          <span class="text-xs font-semibold text-royal-100 bg-white/10 px-2.5 py-0.5 rounded-full">अध्याय 3</span>
+        </div>
+        <div class="p-4">
+          <div class="bg-tealbrand-50/80 border-l-4 border-tealbrand-700 px-3 py-2 rounded-r-lg text-xs sm:text-sm text-slate-700 mb-3">
+            <strong class="text-tealbrand-800">समीकरण युग्म:</strong> <span class="math">a<sub>1</sub>x + b<sub>1</sub>y + c<sub>1</sub> = 0</span> तथा <span class="math">a<sub>2</sub>x + b<sub>2</sub>y + c<sub>2</sub> = 0</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-royal-900 border-b border-slate-300">
+                  <th class="text-left py-2 px-3 font-bold">अनुपातों की तुलना</th>
+                  <th class="text-left py-2 px-3 font-bold">ग्राफीय निरूपण</th>
+                  <th class="text-left py-2 px-3 font-bold">बीजगणितीय हल</th>
+                  <th class="text-left py-2 px-3 font-bold">संगतता</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-3"><span class="math">a<sub>1</sub> / a<sub>2</sub> ≠ b<sub>1</sub> / b<sub>2</sub></span></td>
+                  <td class="py-2 px-3 font-medium">प्रतिच्छेदी रेखाएँ</td>
+                  <td class="py-2 px-3">केवल एक हल (अद्वितीय हल)</td>
+                  <td class="py-2 px-3 text-tealbrand-800 font-semibold">संगत</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-2 px-3"><span class="math">a<sub>1</sub> / a<sub>2</sub> = b<sub>1</sub> / b<sub>2</sub> = c<sub>1</sub> / c<sub>2</sub></span></td>
+                  <td class="py-2 px-3 font-medium">संपाती रेखाएँ</td>
+                  <td class="py-2 px-3">अपरिमित रूप से अनेक हल</td>
+ 

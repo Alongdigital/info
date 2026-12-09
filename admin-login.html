@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Control Portal</title>
+    <link rel="stylesheet" href="admin-login.css">
+    <!-- Google reCAPTCHA v2 API (Site key configured via asset.js) -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+
+    <div class="login-stage">
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+
+        <div class="login-card">
+            <div class="card-header">
+                <span class="lock-icon">🔐</span>
+                <h1>Admin Login</h1>
+                <p>Authenticate with your Admin ID, Password, and Captcha verification</p>
+            </div>
+
+            <form id="adminLoginForm" class="login-form">
+                <div class="field-group">
+                    <label for="adminUserId">Admin User ID</label>
+                    <input type="text" id="adminUserId" placeholder="e.g., ADMIN01" autocomplete="username" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="adminPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="adminPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" id="togglePassBtn" class="eye-btn" aria-label="Toggle password visibility">👁️</button>
+                    </div>
+                </div>
+
+                <!-- Captcha Container: Google reCAPTCHA if siteKey is set in asset.js, else interactive fallback captcha -->
+                <div class="captcha-section">
+                    <div id="googleRecaptchaBox" class="hidden">
+                        <div id="recaptchaWidget"></div>
+                    </div>
+
+                    <div id="customCaptchaBox" class="custom-captcha">
+                        <div class="captcha-top">
+                            <span class="captcha-label">Security Verification</span>
+                            <button type="button" id="refreshCaptchaBtn" class="refresh-btn" title="New Captcha">↻ Refresh</button>
+                        </div>
+                        <div class="captcha-challenge">
+                            <div id="captchaCodeDisplay" class="captcha-code" aria-label="Captcha code">A7K9P</div>
+                            <input type="text" id="captchaInput" placeholder="Type code above" autocomplete="off" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loginMessage" class="message-box hidden"></div>
+
+                <button type="submit" id="loginSubmitBtn" class="login-btn">Login to Dashboard</button>
+            </form>
+
+            <div class="card-footer">
+                <span>Need admin access?</span>
+                <a href="forms.html">Submit Admin Request Form →</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="admin-login.js"></script>
+</body>
+</html>

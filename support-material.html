@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Material Hub — Play Store Style Cards</title>
+    <link rel="stylesheet" href="support-material.css">
+</head>
+<body>
+
+    <div class="sm-container">
+        <!-- Top Header -->
+        <header class="sm-header">
+            <a href="index.html" class="back-btn">← Dashboard</a>
+            <div class="header-text">
+                <h1>Support Material</h1>
+                <p>Class 9–12 & Streams (PCM, PCB, Finance, Humanities) — Tap any card for details & size</p>
+            </div>
+        </header>
+
+        <!-- Class & Stream Filter Bar -->
+        <section class="filter-panel shape-panel">
+            <div class="class-tabs" id="classFilterGroup">
+                <button type="button" class="cls-btn active" data-class="ALL">All Classes</button>
+                <button type="button" class="cls-btn" data-class="9">Class 9</button>
+                <button type="button" class="cls-btn" data-class="10">Class 10</button>
+                <button type="button" class="cls-btn" data-class="11">Class 11</button>
+                <button type="button" class="cls-btn" data-class="12">Class 12</button>
+            </div>
+
+            <!-- Stream Filter (Active/visible for Class 11 & 12 or All) -->
+            <div class="stream-row" id="streamFilterGroup">
+                <span class="stream-label">Stream:</span>
+                <button type="button" class="stream-btn active" data-stream="ALL">All Streams</button>
+                <button type="button" class="stream-btn" data-stream="PCM">PCM</button>
+                <button type="button" class="stream-btn" data-stream="PCB">PCB</button>
+                <button type="button" class="stream-btn" data-stream="FINANCE">Finance</button>
+                <button type="button" class="stream-btn" data-stream="HUMANITIES">Humanities</button>
+            </div>
+
+            <div class="search-row">
+                <input type="search" id="smSearchInput" class="search-input" placeholder="Search subject, chapter, or material...">
+            </div>
+        </section>
+
+        <!-- Animated Multi-Box Grid -->
+        <section id="smGrid" class="sm-grid">
+            <!-- Cards rendered by support-material.js -->
+        </section>
+    </div>
+
+    <!-- Play Store Style Detail Modal -->
+    <div id="storeModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
+        <div class="store-modal">
+            <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
+
+            <div class="store-top">
+                <img id="modalThumbImg" src="" alt="Material Cover" class="store-app-icon">
+                <div class="store-meta">
+                    <span id="modalBadge" class="store-tag">Class 11 • PCM</span>
+                    <h2 id="modalAppTitle">Material Title</h2>
+                    <p id="modalPublisher" class="store-publisher">Academic Support Material</p>
+
+                    <div class="store-stats">
+                        <div class="stat-pill">
+                            <strong id="modalRating">4.8 ★</strong>
+                            <span>Rating</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-pill">
+                            <strong id="modalSize">Fetching...</strong>
+                            <span>File Size</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-pill">
+                            <strong id="modalFormat">PDF</strong>
+                            <span>Format</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="store-install-bar">
+                <a id="modalDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="install-btn">
+                    ⬇ Download (<span id="modalInstallSize">...</span>)
+                </a>
+                <button type="button" id="modalPreviewToggleBtn" class="preview-toggle-btn">
+                    👁 Preview Inline
+                </button>
+            </div>
+
+            <div class="store-about">
+                <h3>About this material</h3>
+                <p id="modalDescription"></p>
+            </div>
+
+            <div id="modalInlinePreviewWrap" class="inline-preview-wrap hidden">
+                <iframe id="modalPdfFrame" class="modal-pdf-frame" title="Support Material Preview" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="support-material.js"></script>
+</body>
+</html>

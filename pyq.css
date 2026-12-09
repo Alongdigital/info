@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+    --bg: #090f1d;
+    --card: rgba(30, 41, 59, 0.76);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-alt: #818cf8;
+    --highlight: #f472b6;
+}
+
+body {
+    background: radial-gradient(circle at 12% 10%, #1d2654, var(--bg) 62%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1.2rem;
+}
+
+.pyq-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.pyq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+}
+
+.header-copy {
+    flex: 1;
+    min-width: 240px;
+}
+
+.pyq-header h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pyq-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.6rem 1.15rem;
+    border-radius: 28px 10px 28px 10px;
+    font-size: 0.9rem;
+    transition: 0.25s;
+}
+
+.back-btn:hover {
+    background: rgba(56, 189, 248, 0.24);
+    transform: translateX(-3px);
+}
+
+.official-btn {
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    padding: 0.72rem 1.25rem;
+    border-radius: 24px 10px 24px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.25s, box-shadow 0.25s;
+    white-space: nowrap;
+}
+
+.official-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35);
+}
+
+/* Filter Bar */
+.filter-bar {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+}
+
+.shape-bar {
+    border-radius: 30px 12px 30px 12px;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.5rem 1rem;
+    border-radius: 18px 8px 18px 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-pill:hover, .filter-pill.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.search-box {
+    flex: 1 1 220px;
+    max-width: 320px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.55rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--accent);
+}
+
+/* Grid */
+.pyq-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 1.8rem;
+    align-items: start;
+}
+
+.list-panel, .viewer-panel {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+}
+
+.shape-left {
+    border-radius: 38px 16px 42px 18px;
+}
+
+.shape-right {
+    border-radius: 18px 40px 18px 42px;
+}
+
+.list-panel h2 {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+}
+
+.panel-note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.pyq-pdf-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.82rem 1rem;
+    border-radius: 18px 8px 18px 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.22s ease;
+}
+
+.pyq-pdf-btn:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+    background: rgba(56, 189, 248, 0.14);
+}
+
+.pyq-pdf-btn.active {
+    border-color: var(--highlight);
+    background: rgba(244, 114, 182, 0.15);
+}
+
+.cls-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18);
+    color: #bae6fd;
+    white-space: nowrap;
+}
+
+/* Viewer */
+.viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+#pyqViewerTitle {
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.viewer-controls {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.ctrl-link {
+    text-decoration: none;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 10px;
+}
+
+.ctrl-close {
+    font-size: 0.82rem;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.placeholder-box {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 2rem;
+    color: var(--muted);
+}
+
+.icon-badge {
+    font-size: 2.5rem;
+    margin-bottom: 0.7rem;
+}
+
+.placeholder-box h3 {
+    color: var(--text);
+    margin-bottom: 0.35rem;
+}
+
+.pdf-embed {
+    width: 100%;
+    height: 75vh;
+    min-height: 520px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #1e293b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 920px) {
+    .pyq-grid {
+        grid-template-columns: 1fr;
+    }
+    .pdf-embed, .placeholder-box {
+        min-height: 420px;
+        height: 65vh;
+    }
+}

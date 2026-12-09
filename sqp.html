@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Question Papers (SQP) — PDF Portal</title>
+    <link rel="stylesheet" href="sqp.css">
+</head>
+<body>
+
+    <div class="sqp-container">
+        <!-- Header -->
+        <header class="sqp-header">
+            <a href="index.html" class="back-btn">← Dashboard</a>
+            <div class="header-copy">
+                <h1>Sample Question Papers (SQP)</h1>
+                <p>Practice latest sample papers inside the HTML viewer or visit the official SQP portal</p>
+            </div>
+            <a id="sqpOfficialBtn" href="https://cbseacademic.nic.in/SQP_CLASSXII_2025_26.html" target="_blank" rel="noopener noreferrer" class="official-btn">
+                🌐 Official SQP Portal ↗
+            </a>
+        </header>
+
+        <!-- Filter Controls -->
+        <section class="filter-bar shape-bar">
+            <div class="filter-pills" id="sqpClassFilters">
+                <button type="button" class="filter-pill active" data-class="ALL">All Classes</button>
+                <button type="button" class="filter-pill" data-class="10">Class 10</button>
+                <button type="button" class="filter-pill" data-class="11">Class 11</button>
+                <button type="button" class="filter-pill" data-class="12">Class 12</button>
+            </div>
+            <input type="search" id="sqpSearchInput" class="search-box" placeholder="Search sample paper or subject...">
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="sqp-grid">
+            <!-- Left: SQP PDF Link Buttons -->
+            <aside class="list-panel shape-left">
+                <h2>SQP PDFs</h2>
+                <p class="panel-note">Click a sample paper button to view inline</p>
+                <div id="sqpButtonList" class="btn-stack"></div>
+            </aside>
+
+            <!-- Right: Embedded PDF Viewer -->
+            <main class="viewer-panel shape-right">
+                <div class="viewer-head">
+                    <span id="sqpViewerTitle">No SQP selected</span>
+                    <div class="viewer-controls">
+                        <a id="sqpNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-link hidden">Open PDF ↗</a>
+                        <button type="button" id="sqpCloseBtn" class="ctrl-close hidden">✕ Close</button>
+                    </div>
+                </div>
+
+                <div id="sqpPlaceholder" class="placeholder-box">
+                    <div class="icon-badge">📝</div>
+                    <h3>Select a Sample Question Paper PDF</h3>
+                    <p>Click any SQP button on the left to preview the complete sample paper here.</p>
+                </div>
+
+                <iframe id="sqpFrame" class="pdf-embed hidden" title="SQP PDF Viewer" loading="lazy"></iframe>
+            </main>
+        </section>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="sqp.js"></script>
+</body>
+</html>

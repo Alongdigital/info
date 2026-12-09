@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assets Manager — URLs, APIs & Media</title>
+    <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+
+    <div class="assets-wrap">
+        <!-- Header -->
+        <header class="assets-header">
+            <a href="index.html" class="back-btn">← Dashboard</a>
+            <div class="header-info">
+                <h1>Assets & URLs Manager</h1>
+                <p>Configure API endpoints, Google Drive links, official portals, and Support Material images</p>
+            </div>
+            <button type="button" id="resetAssetsBtn" class="reset-btn">↺ Reset Defaults</button>
+        </header>
+
+        <div id="assetToast" class="toast hidden"></div>
+
+        <!-- Main Grid -->
+        <section class="assets-grid">
+            <!-- Left: Add / Override Asset URL Form -->
+            <div class="glass-panel shape-left">
+                <h2>Add or Update Asset URL</h2>
+                <p class="panel-desc">Use standard keys (like <code>api_results</code>, <code>sm_img_pcmCover</code>) or any custom key.</p>
+
+                <div class="preset-chips" id="presetChips">
+                    <button type="button" class="chip" data-key="api_results">api_results</button>
+                    <button type="button" class="chip" data-key="drive_pyq_sqp_hub">drive_pyq_sqp_hub</button>
+                    <button type="button" class="chip" data-key="official_pyq">official_pyq</button>
+                    <button type="button" class="chip" data-key="official_sqp">official_sqp</button>
+                    <button type="button" class="chip" data-key="sm_img_pcmCover">sm_img_pcmCover</button>
+                    <button type="button" class="chip" data-key="sm_img_pcbCover">sm_img_pcbCover</button>
+                </div>
+
+                <form id="assetForm" class="asset-form">
+                    <div class="form-field">
+                        <label for="assetKey">Asset Key</label>
+                        <input type="text" id="assetKey" placeholder="e.g., sm_img_class10Science" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="assetUrl">URL / Link</label>
+                        <input type="url" id="assetUrl" placeholder="https://..." required>
+                    </div>
+
+                    <button type="submit" class="save-btn">💾 Save Asset</button>
+                </form>
+
+                <!-- Support Material Image Preview Strip -->
+                <div class="img-preview-box">
+                    <h3>Support Material Images (From asset.js)</h3>
+                    <div id="smImageGallery" class="sm-img-gallery"></div>
+                </div>
+            </div>
+
+            <!-- Right: Active Assets Table + Live JSON Snapshot -->
+            <div class="glass-panel shape-right">
+                <div class="panel-top">
+                    <h2>Active Asset Overrides</h2>
+                    <input type="search" id="assetSearch" class="search-input" placeholder="Filter by key or URL...">
+                </div>
+
+                <div class="table-box">
+                    <table class="assets-table">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>URL</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assetsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="json-box">
+                    <div class="json-header">
+                        <span>Live <code>SYSTEM_ASSETS</code> Snapshot</span>
+                        <button type="button" id="copyJsonBtn" class="copy-btn">📋 Copy JSON</button>
+                    </div>
+                    <pre id="liveJsonView" class="json-pre"></pre>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="assets.js"></script>
+</body>
+</html>

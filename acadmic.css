@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+    --bg-base: #0b1120;
+    --surface: rgba(30, 41, 59, 0.75);
+    --border-line: rgba(255, 255, 255, 0.12);
+    --text-light: #f8fafc;
+    --text-dim: #94a3b8;
+    --cyan: #38bdf8;
+    --violet: #818cf8;
+    --pink: #f472b6;
+    --teal: #14b8a6;
+}
+
+body {
+    background: radial-gradient(circle at 85% 10%, #1e1b4b, var(--bg-base) 60%);
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 2rem 1.2rem;
+}
+
+.acad-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Header */
+.acad-header {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+}
+
+.back-pill {
+    text-decoration: none;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px 12px 30px 12px;
+    font-size: 0.9rem;
+    transition: 0.25s ease;
+}
+
+.back-pill:hover {
+    background: rgba(56, 189, 248, 0.25);
+    transform: translateX(-3px);
+}
+
+.acad-header h1 {
+    font-size: 1.85rem;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.acad-header p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-top: 0.2rem;
+}
+
+/* Toolbar: Tabs + Official Website Button */
+.toolbar-card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-line);
+    border-radius: 32px 14px 32px 14px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.acad-tab {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-line);
+    color: var(--text-dim);
+    padding: 0.7rem 1.15rem;
+    border-radius: 22px 10px 22px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.acad-tab:hover {
+    color: var(--text-light);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.acad-tab.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+    border-color: var(--cyan);
+    color: var(--text-light);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+}
+
+.official-btn {
+    text-decoration: none;
+    background: linear-gradient(135deg, #0d9488, #2563eb);
+    color: #ffffff;
+    padding: 0.75rem 1.35rem;
+    border-radius: 24px 10px 24px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
+}
+
+.official-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(20, 184, 166, 0.35);
+}
+
+/* Split Workspace: PDF Buttons + Full Viewer */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 1.8rem;
+    align-items: start;
+}
+
+.pdf-list-card, .viewer-card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-line);
+    padding: 1.5rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.shape-left {
+    border-radius: 38px 16px 42px 18px;
+}
+
+.shape-right {
+    border-radius: 18px 40px 18px 42px;
+}
+
+.pdf-list-card h2 {
+    font-size: 1.2rem;
+    color: var(--cyan);
+    margin-bottom: 0.35rem;
+}
+
+.hint-text {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-bottom: 1.1rem;
+}
+
+.pdf-btn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.pdf-item-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border-line);
+    color: var(--text-light);
+    padding: 0.85rem 1rem;
+    border-radius: 18px 8px 18px 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.25s ease;
+}
+
+.pdf-item-btn:hover {
+    border-color: var(--cyan);
+    transform: translateX(4px);
+    background: rgba(56, 189, 248, 0.14);
+}
+
+.pdf-item-btn.selected {
+    border-color: var(--pink);
+    background: rgba(244, 114, 182, 0.16);
+}
+
+.badge-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(129, 140, 248, 0.2);
+    color: #c7d2fe;
+    white-space: nowrap;
+}
+
+/* PDF Viewer */
+.viewer-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-line);
+    flex-wrap: wrap;
+}
+
+#viewerTitle {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #e2e8f0;
+}
+
+.viewer-actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.mini-link {
+    text-decoration: none;
+    font-size: 0.82rem;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 10px;
+}
+
+.mini-close {
+    font-size: 0.82rem;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.viewer-placeholder {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 2rem;
+    color: var(--text-dim);
+}
+
+.doc-icon {
+    font-size: 2.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.viewer-placeholder h3 {
+    color: var(--text-light);
+    margin-bottom: 0.4rem;
+}
+
+.pdf-frame {
+    width: 100%;
+    height: 75vh;
+    min-height: 520px;
+    border: 1px solid var(--border-line);
+    border-radius: 16px;
+    background: #1e293b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 920px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .pdf-frame, .viewer-placeholder {
+        min-height: 420px;
+        height: 65vh;
+    }
+}

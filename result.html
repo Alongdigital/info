@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal</title>
+    <link rel="stylesheet" href="result.css">
+    <!-- html2pdf library for instant client-side PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- Top Navigation -->
+        <header class="portal-header no-print">
+            <a href="index.html" class="back-btn">← Back to Dashboard</a>
+            <h1>Examination Result Portal</h1>
+        </header>
+
+        <!-- Search Box (Fluid Organic Card) -->
+        <section class="search-card no-print">
+            <h2>Check Your Result</h2>
+            <p class="subtitle">Enter your Student ID and 5-digit Roll Number (e.g., 11113 for Class 11-A Roll 13)</p>
+            
+            <form id="resultForm" class="search-form">
+                <div class="input-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g., STU202601" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="number" id="rollNumber" placeholder="e.g., 11113" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="fetchBtn">View Marksheet</button>
+            </form>
+            <div id="errorMsg" class="error-banner hidden"></div>
+        </section>
+
+        <!-- CBSE-Style Marksheet Container -->
+        <section id="marksheetWrapper" class="marksheet-wrapper hidden">
+            <div id="marksheetDocument" class="cbse-marksheet">
+                
+                <!-- Board Header -->
+                <div class="board-header">
+                    <div class="board-logo">
+                        <img id="boardLogoImg" src="" alt="Logo" onerror="this.style.display='none'">
+                    </div>
+                    <div class="board-titles">
+                        <h2>CENTRAL BOARD OF SECONDARY EDUCATION</h2>
+                        <h3>STATEMENT OF MARKS — SESSION 2025-26</h3>
+                        <p>SENIOR SCHOOL CERTIFICATE / ANNUAL EXAMINATION</p>
+                    </div>
+                </div>
+
+                <!-- Student Details Grid -->
+                <div class="student-info-grid">
+                    <div class="info-row"><span>Student Name:</span> <strong id="resName">-</strong></div>
+                    <div class="info-row"><span>Roll Number:</span> <strong id="resRoll">-</strong></div>
+                    <div class="info-row"><span>Student ID:</span> <strong id="resId">-</strong></div>
+                    <div class="info-row"><span>Class & Section:</span> <strong id="resClass">-</strong></div>
+                    <div class="info-row"><span>Mother's Name:</span> <strong id="resMother">-</strong></div>
+                    <div class="info-row"><span>Father's Name:</span> <strong id="resFather">-</strong></div>
+                </div>
+
+                <!-- Marks Table -->
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th>SUB. CODE</th>
+                            <th>SUBJECT</th>
+                            <th>THEORY</th>
+                            <th>PRACTICAL / IA</th>
+                            <th>TOTAL MARKS</th>
+                            <th>POSITIONAL GRADE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTableBody">
+                        <!-- Dynamically populated rows -->
+                    </tbody>
+                </table>
+
+                <!-- Summary & Result Status -->
+                <div class="result-footer">
+                    <div class="summary-box">
+                        <p>Total Marks: <strong id="resTotal">0 / 500</strong></p>
+                        <p>Percentage: <strong id="resPercent">0%</strong></p>
+                        <p class="final-status">RESULT: <span id="resStatus" class="pass-badge">PASS</span></p>
+                    </div>
+                    <div class="signature-box">
+                        <p class="sig-line">Controller of Examinations</p>
+                        <small id="resDate">Date: -</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons (Print & PDF Download) -->
+            <div class="action-bar no-print">
+                <button id="printBtn" class="action-btn print-btn">🖨️ Print Marksheet</button>
+                <button id="downloadPdfBtn" class="action-btn pdf-btn">📥 Download PDF</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="result.js"></script>
+</body>
+</html>

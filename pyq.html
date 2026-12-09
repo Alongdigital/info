@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Year Questions (PYQ) — PDF Portal</title>
+    <link rel="stylesheet" href="pyq.css">
+</head>
+<body>
+
+    <div class="pyq-container">
+        <!-- Header -->
+        <header class="pyq-header">
+            <a href="index.html" class="back-btn">← Dashboard</a>
+            <div class="header-copy">
+                <h1>Previous Year Questions (PYQ)</h1>
+                <p>Filter by class or subject, click any PDF button to read inline, or open the official archive</p>
+            </div>
+            <a id="pyqOfficialBtn" href="https://cbseacademic.nic.in/previous_year_question_paper.html" target="_blank" rel="noopener noreferrer" class="official-btn">
+                🌐 Official PYQ Portal ↗
+            </a>
+        </header>
+
+        <!-- Filter Controls -->
+        <section class="filter-bar shape-bar">
+            <div class="filter-pills" id="pyqClassFilters">
+                <button type="button" class="filter-pill active" data-class="ALL">All Classes</button>
+                <button type="button" class="filter-pill" data-class="10">Class 10</button>
+                <button type="button" class="filter-pill" data-class="11">Class 11</button>
+                <button type="button" class="filter-pill" data-class="12">Class 12</button>
+            </div>
+            <input type="search" id="pyqSearchInput" class="search-box" placeholder="Search subject or year (e.g., Physics, 2025)...">
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="pyq-grid">
+            <!-- Left: PDF Link Buttons -->
+            <aside class="list-panel shape-left">
+                <h2>PYQ PDFs</h2>
+                <p class="panel-note">Select a paper below to load inside the viewer</p>
+                <div id="pyqButtonList" class="btn-stack"></div>
+            </aside>
+
+            <!-- Right: Embedded PDF Viewer -->
+            <main class="viewer-panel shape-right">
+                <div class="viewer-head">
+                    <span id="pyqViewerTitle">No PYQ selected</span>
+                    <div class="viewer-controls">
+                        <a id="pyqNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-link hidden">Open PDF ↗</a>
+                        <button type="button" id="pyqCloseBtn" class="ctrl-close hidden">✕ Close</button>
+                    </div>
+                </div>
+
+                <div id="pyqPlaceholder" class="placeholder-box">
+                    <div class="icon-badge">📘</div>
+                    <h3>Select a Previous Year Question PDF</h3>
+                    <p>Your chosen PYQ document will open here for reading and study.</p>
+                </div>
+
+                <iframe id="pyqFrame" class="pdf-embed hidden" title="PYQ PDF Viewer" loading="lazy"></iframe>
+            </main>
+        </section>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="pyq.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Resources Hub — PDFs & Official Portals</title>
+    <link rel="stylesheet" href="academics.css">
+</head>
+<body>
+
+    <div class="acad-container">
+        <!-- Header -->
+        <header class="acad-header">
+            <a href="index.html" class="back-pill">← Back to Dashboard</a>
+            <div>
+                <h1>Academic Resources Hub</h1>
+                <p>Access merged PYQs, Sample Question Papers, Support Material, and Official Websites</p>
+            </div>
+        </header>
+
+        <!-- Category Tabs + Official Website Button -->
+        <section class="toolbar-card">
+            <div class="tab-group" role="tablist" id="acadTabs">
+                <button class="acad-tab active" data-category="PYQ" role="tab">Previous Year Questions (PYQ)</button>
+                <button class="acad-tab" data-category="SQP" role="tab">Sample Question Paper (SQP)</button>
+                <button class="acad-tab" data-category="SUPPORT" role="tab">Support Material</button>
+            </div>
+
+            <a id="officialUrlBtn" href="https://cbseacademic.nic.in/" target="_blank" rel="noopener noreferrer" class="official-btn">
+                🌐 Official Website ↗
+            </a>
+        </section>
+
+        <!-- Main Workspace: PDF Link Buttons + Live Embedded PDF Viewer -->
+        <section class="workspace-grid">
+            <!-- Left: PDF Link Buttons -->
+            <aside class="pdf-list-card shape-left">
+                <h2 id="activeTabHeading">Previous Year Questions (PYQ)</h2>
+                <p class="hint-text">Click a PDF button to load it inside the viewer or open in a new tab.</p>
+
+                <div id="pdfButtonsContainer" class="pdf-btn-list">
+                    <!-- Populated dynamically by academics.js -->
+                </div>
+            </aside>
+
+            <!-- Right: Full PDF Viewer inside HTML -->
+            <main class="viewer-card shape-right">
+                <div class="viewer-topbar">
+                    <span id="viewerTitle">Select a PDF to view</span>
+                    <div class="viewer-actions">
+                        <a id="openExternalPdf" href="#" target="_blank" rel="noopener noreferrer" class="mini-link hidden">Open in New Tab ↗</a>
+                        <button type="button" id="closeViewerBtn" class="mini-close hidden">✕ Close</button>
+                    </div>
+                </div>
+
+                <div id="viewerPlaceholder" class="viewer-placeholder">
+                    <div class="doc-icon">📄</div>
+                    <h3>No PDF Selected Yet</h3>
+                    <p>Choose any PDF button on the left to preview the full document right here.</p>
+                </div>
+
+                <iframe id="pdfFrame" class="pdf-frame hidden" title="Academic PDF Viewer" loading="lazy"></iframe>
+            </main>
+        </section>
+    </div>
+
+    <script src="asset.js"></script>
+    <script src="academics.js"></script>
+</body>
+</html>
