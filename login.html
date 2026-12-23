@@ -12,6 +12,123 @@
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 </head>
+  <style>
+      * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 15px;
+      background: #101114;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 28px;
+      background: #191b21;
+      border: 1px solid #30323a;
+      border-radius: 14px;
+    }
+
+    .brand {
+      text-align: center;
+      color: #fff;
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #999da8;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #eee;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #393c46;
+      border-radius: 7px;
+      outline: none;
+      background: #242630;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .form-group input:focus {
+      border-color: #ff6666;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+
+    .forgot-password a {
+      color: #ff7777;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .captcha {
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 7px;
+      background: #ff6666;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: #ed5555;
+    }
+
+    .register-link {
+      text-align: center;
+      color: #a6a6a6;
+      font-size: 14px;
+      margin-top: 23px;
+    }
+
+    .register-link a {
+      color: #ff7777;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 400px) {
+      .login-container {
+        padding: 28px 18px;
+      }
+    }
+  </style>
 
 <body>
 
