@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Account Recovery | Along Digital</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101114;
+      font-family: Arial, sans-serif;
+    }
+
+    .recovery-container {
+      width: 100%;
+      max-width: 460px;
+      padding: 32px;
+      background: #191b21;
+      border: 1px solid #30323a;
+      border-radius: 14px;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .heading {
+      color: #ffffff;
+      text-align: center;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #999da8;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #eeeeee;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      background: #242630;
+      border: 1px solid #393c46;
+      border-radius: 7px;
+      outline: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #ff6666;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #777d89;
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 7px;
+      background: #ff6666;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #ed5555;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-message.success {
+      display: block;
+      color: #9de4b5;
+      background: #183326;
+    }
+
+    .status-message.error {
+      display: block;
+      color: #ffaaaa;
+      background: #3b2020;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 23px;
+      color: #ff7777;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #666b76;
+      font-size: 11px;
+    }
+
+    @media (max-width: 480px) {
+      .recovery-container {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="recovery-container">
+
+    <h1 class="brand">Along Digital</h1>
+
+    <h2 class="heading">Account Assistance</h2>
+
+    <p class="description">
+      Having trouble accessing your account?
+      Submit your details below and our team
+      will review your request.
+    </p>
+
+    <form id="recoveryForm">
+
+      <!-- Registered Email -->
+      <div class="form-group">
+
+        <label for="email">
+          Registered Email Address
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your registered email"
+          maxlength="254"
+          autocomplete="email"
+          required
+        >
+
+      </div>
+
+      <!-- Registered Mobile -->
+      <div class="form-group">
+
+        <label for="mobile">
+          Registered Mobile Number
+        </label>
+
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="Enter your registered mobile number"
+          inputmode="numeric"
+          pattern="[0-9]{10}"
+          minlength="10"
+          maxlength="10"
+          autocomplete="tel-national"
+          required
+        >
+
+      </div>
+
+      <!-- Issue Description -->
+      <div class="form-group">
+
+        <label for="issue">
+          Describe Your Issue
+        </label>
+
+        <textarea
+          id="issue"
+          name="issue"
+          placeholder="Explain your account-related issue..."
+          minlength="10"
+          maxlength="1000"
+          required
+        ></textarea>
+
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        id="submitBtn"
+      >
+        Submit Request
+      </button>
+
+      <div
+        class="status-message"
+        id="statusMessage"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <a href="login.html" class="back-link">
+      ← Back to Login
+    </a>
+
+    <p class="footer">
+      © <span id="year"></span> Along Digital. All Rights Reserved.
+    </p>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("recoveryForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      statusMessage.className = "status-message";
+      statusMessage.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const issue = document.getElementById("issue").value.trim();
+
+      // Basic validation
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage("Please enter a valid email address.", "error");
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        showMessage("Please enter a valid 10-digit mobile number.", "error");
+        return;
+      }
+
+      if (issue.length < 10 || issue.length > 1000) {
+        showMessage("Issue description must contain 10 to 1000 characters.", "error");
+        return;
+      }
+
+      // Backend URL will be configured here.
+      const API_URL = "";
+
+      if (!API_URL) {
+        showMessage(
+          "The recovery service is not connected yet. Please try again later.",
+          "error"
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: "submitRecoveryRequest",
+            email: email,
+            mobile: mobile,
+            issue: issue
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Request failed");
+        }
+
+        const result = await response.json();
+
+        if (result.success) {
+          showMessage(
+            "Your request has been submitted successfully. Our team will review it.",
+            "success"
+          );
+
+          form.reset();
+
+        } else {
+          showMessage(
+            result.message || "Unable to submit your request.",
+            "error"
+          );
+        }
+
+      } catch (error) {
+
+        showMessage(
+          "Something went wrong. Please try again later.",
+          "error"
+        );
+
+      } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Request";
+
+      }
+
+    });
+
+    function showMessage(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message " + type;
+    }
+  </script>
+
+</body>
+</html>
