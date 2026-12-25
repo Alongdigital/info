@@ -7,6 +7,10 @@
 (() => {
   "use strict";
 
+   const PDFS = {
+      terms: "www.google.com";
+   }
+
   window.ALONG_ASSETS = {
 
     // WEBSITE PAGES
