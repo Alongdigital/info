@@ -103,7 +103,8 @@
 .green{
  color: #fff;
  font-family: 'poppins',sans-serif;
- letter-spacing: 2rem;
+ align-content: center;
+ justify-content: center;
 }
 .forget-link a{
  color: #ff7777;
