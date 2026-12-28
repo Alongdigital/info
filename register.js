@@ -22,3 +22,11 @@
 
         alert("Form validated. Backend registration is not connected yet.");
       });
+const terms = document.getElementById("T&C");
+
+pages.forEach(page => {
+  const a = document.createElement("a");
+  a.href = page.link;
+  a.textContent = page.name;
+  terms.append(a, " ");
+});
