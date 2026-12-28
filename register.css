@@ -89,6 +89,17 @@
       font-size: 14px;
       margin-top: 22px;
     }
+  .footer {
+    background: #0f172a;
+    color: #ccc;
+    text-align: center;
+    padding: 20px;
+  }
+  .footer a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+  }
 
     .login-link a {
       color: #ff7777;
