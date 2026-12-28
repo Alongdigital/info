@@ -22,7 +22,9 @@
 
         alert("Form validated. Backend registration is not connected yet.");
       });
-const terms = document.getElementById("login");
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+const terms = document.getElementById("terms");
 
 pages.forEach(page => {
   const a = document.createElement("a");
