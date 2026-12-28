@@ -100,6 +100,11 @@
     margin: 0 10px;
     text-decoration: none;
   }
+.green{
+ color: #fff;
+ font-family: 'poppins',sans-serif;
+ letter-spacing: 2rem;
+}
 .forget-link a{
  color: #ff7777;
  text-decoration: none;
