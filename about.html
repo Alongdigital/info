@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us - Shankar Singh</title>
+<style>
+  :root{--ink:#0f172a;--body:#334155;--muted:#64748b;--blue:#0284c7;--line:#cbd5e1;--soft:#f8fafc;--paper:#fff;--desk:#e5e7eb}
+  @media (prefers-color-scheme:dark){:root{--desk:#17131c}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--desk);font-family:Arial,Helvetica,sans-serif;color:var(--body);line-height:1.45}
+  main{max-width:820px;margin:24px auto;background:var(--paper);padding:48px 40px 24px}
+  .kicker{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:1.5px}
+  h1{color:var(--ink);font-size:32px;margin-top:4px}
+  .sub{color:var(--muted);font-size:16px;padding-bottom:18px;border-bottom:3px solid var(--ink)}
+  .who{margin:26px 0 14px;padding:12px 18px;background:var(--soft);border-left:4px solid var(--blue);font-size:15px}
+  strong{color:var(--ink)}
+  h2{color:var(--ink);font-size:19px;margin:16px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p.text{font-size:15px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--ink);color:var(--paper);text-align:left}
+  th,td{padding:7px 13px;vertical-align:top}
+  td{border:1px solid var(--line)}
+  td:first-child{width:30%;font-weight:700;color:var(--ink)}
+  tbody tr:nth-child(even){background:var(--soft)}
+  ol{padding-left:24px;font-size:15px}
+  li{margin-bottom:8px}
+  .contact{margin-top:14px;padding:14px 0 30px;border-block:1px solid var(--line);border-bottom-width:2px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+  .contact a{color:var(--blue)}
+  .sep{margin:0 8px}
+  footer{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:18px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .btns a{background:var(--blue);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:4px}
+  .project{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;font-size:14px}
+  .project a{color:var(--blue);font-weight:700;font-size:15px}
+  .contact p{margin-bottom:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .stats div{background:var(--soft);border-top:3px solid var(--blue);padding:12px 8px;text-align:center;font-size:12.5px}
+  .stats b{display:block;font-size:18px;color:var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:9px 0;font-size:14.5px}
+  summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  details p{padding-top:6px}
+  dialog{width:min(520px,92vw);margin:auto;border:0;border-top:6px solid var(--blue);border-radius:8px;padding:20px;background:var(--paper);color:var(--body)}
+  dialog::backdrop{background:rgb(15 23 42/.6)}
+  dialog h3{color:var(--ink);margin-bottom:10px}
+  dialog label{display:block;font-weight:700;font-size:13px;margin-bottom:10px}
+  dialog input,dialog textarea{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:4px;font:14px Arial,sans-serif;color:var(--ink);background:var(--soft)}
+  dialog button{padding:10px 16px;border:1px solid var(--blue);border-radius:4px;background:var(--blue);color:var(--paper);font-weight:700;cursor:pointer}
+  dialog button.alt{background:var(--paper);color:var(--blue)}
+  @media (max-width:600px){
+    main{margin:0;padding:32px 18px 20px}
+    h1{font-size:28px}
+    th,td{padding:7px 9px}
+  }
+  @media print{body{background:var(--paper)}main{margin:0 auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">ABOUT US • ALONG DIGITAL SOLUTIONS</div>
+    <h1>Shankar Singh</h1>
+    <p class="sub">Custom Website Design, Database Architecture &amp; Backend Integration</p>
+  </header>
+
+  <section class="who">
+    <strong>Who I Am:</strong> I’m <strong>Shankar Singh</strong>, an independent web developer with <strong>2 years of experience</strong> and an 11th grade student. I build websites with backends on Supabase using the Next.js API, or on Google Sheets using the Apps Script API, tailored to each client’s business needs.
+  </section>
+  <nav class="btns" id="btns"></nav>
+
+  <div class="stats">
+    <div><b>2 Years</b>Experience</div>
+    <div><b>Full Stack</b>Design to backend</div>
+    <div><b>Custom</b>Built to your needs</div>
+  </div>
+
+  <h2>Overview</h2>
+  <p class="text">Every business has distinct goals, workflows, and customer needs. Rather than relying on rigid, one-size-fits-all templates, Shankar Singh works directly with clients as a dedicated freelance developer to create purpose-built websites from the ground up.</p>
+  <p class="text">From crafting clean, responsive user interfaces to structuring reliable databases and connecting seamless backend logic, every project is delivered as a complete, ready-to-deploy solution tailored specifically to what you ask for.</p>
+
+  <h2>Core Services</h2>
+  <table>
+    <thead><tr><th>Service Area</th><th>What I Deliver</th></tr></thead>
+    <tbody>
+      <tr><td>Website Design</td><td>Custom, user-friendly website layouts designed to match your brand identity, audience expectations, and functional requirements across desktop and mobile devices.</td></tr>
+      <tr><td>Database Making</td><td>Structured, organized, and scalable database schemas built to securely store, manage, and retrieve your business records, user data, and content.</td></tr>
+      <tr><td>Backend Connection</td><td>Full server-side integration connecting your website interface directly to your database, ensuring smooth data flow, form handling, and dynamic functionality.</td></tr>
+      <tr><td>Custom Website Sales</td><td>End-to-end development and handover of complete websites built on demand and delivered according to your exact specifications.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How I Work With Clients</h2>
+  <ol>
+    <li><strong>Requirement Discovery:</strong> I review your specific goals, features, and workflow needs before writing a single line of code.</li>
+    <li><strong>Design &amp; Structure:</strong> I plan both the visual layout of the website and the underlying database structure to support your operations.</li>
+    <li><strong>Development &amp; Integration:</strong> I build the frontend interface, configure the database, and connect the backend so every component works together reliably.</li>
+    <li><strong>Delivery &amp; Handover:</strong> Once tested against your requirements, the finished website is delivered ready for launch and ongoing use.</li>
+  </ol>
+
+  <h2>My Work</h2>
+  <div id="projects"></div>
+
+  <!-- Replace ₹____ and the day counts with your own -->
+  <h2>Pricing &amp; Timeline</h2>
+  <table>
+    <thead><tr><th>Package</th><th>Includes, price and time</th></tr></thead>
+    <tbody>
+      <tr><td>Basic Website</td><td>Responsive pages and contact form. Starting ₹____, about __ days.</td></tr>
+      <tr><td>Business Website</td><td>Database, login and admin data. Starting ₹____, about __ days.</td></tr>
+      <tr><td>Custom Project</td><td>Built to your requirements. Price and time after discussion.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tools I Use</h2>
+  <p class="text">HTML, CSS, JavaScript, Next.js, Supabase, Google Sheets and Google Apps Script.</p>
+
+  <!-- Check these answers match your real terms -->
+  <h2>FAQ</h2>
+  <details><summary>Who pays for domain and hosting?</summary><p>The client pays for domain and any paid hosting. I help with the setup.</p></details>
+  <details><summary>Who owns the website?</summary><p>After full payment, the finished website and its code are handed over to you.</p></details>
+  <details><summary>How many changes are included?</summary><p>[Number] rounds of changes are included. Extra changes are quoted separately.</p></details>
+  <details><summary>Do you give support after delivery?</summary><p>Yes, bug fixes are free for [number] days after delivery.</p></details>
+  <details><summary>How does payment work?</summary><p>[Advance]% before starting and the rest before handover.</p></details>
+
+  <div class="contact" id="contact"></div>
+
+  <footer><span>About Us — Shankar Singh</span><span>Along Digital Solutions</span></footer>
+</main>
+
+<dialog id="mail">
+  <h3>Send a project request</h3>
+  <label>Subject<input id="subject"></label>
+  <label>Message<textarea id="message" rows="12"></textarea></label>
+  <button id="send">Open in email app</button>
+  <button class="alt" id="close">Close</button>
+</dialog>
+
+<script>
+  // ===== Edit only this part. Empty "" items stay hidden. =====
+  const contact = {
+    email: "rajputgrpdelhi@yahoo.com",
+    whatsapp: "",   // with country code, e.g. 91XXXXXXXXXX
+    website: "https://alongdigital.github.io/info/index.html"
+  };
+  const projects = [
+    { name: "Along Digital", url: "https://alongdigital.github.io/info/index.html", about: "Company website with registration and login." },
+    { name: "Project 2", url: "", about: "" },
+    { name: "Project 3", url: "", about: "" }
+  ];
+  // ============================================================
+
+  function link(text, href) {
+    const a = document.createElement("a");
+    a.textContent = text;
+    a.href = href;
+    if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+
+  for (const p of projects.filter(p => p.url)) {
+    const box = document.createElement("div");
+    box.className = "project";
+    const text = document.createElement("p");
+    text.textContent = p.about;
+    box.append(link(p.name, p.url), text);
+    document.getElementById("projects").append(box);
+  }
+
+  const items = [
+    ["Email", "Email me", contact.email, "mailto:" + contact.email],
+    ["WhatsApp", "WhatsApp", contact.whatsapp, "https://wa.me/" + contact.whatsapp.replace(/\D/g, "")],
+    ["Website", "Visit website", contact.website, contact.website]
+  ];
+  for (const [label, button, value, href] of items) {
+    if (!value) continue;
+    document.getElementById("btns").append(link(button, href));
+    const line = document.createElement("p");
+    const b = document.createElement("strong");
+    b.textContent = label + ": ";
+    line.append(b, link(value, href));
+    document.getElementById("contact").append(line);
+  }
+
+  // ===== Mail template: edit the text here =====
+  const template = {
+    subject: "Website project request",
+    message: `Hello Shankar,
+
+I would like to discuss a website project.
+
+Name:
+Business name:
+Type of website:
+Features needed:
+Budget:
+Deadline:
+
+Please reply with the next steps.
+
+Thank you`
+  };
+
+  const dialog = document.getElementById("mail");
+  const subject = document.getElementById("subject");
+  const message = document.getElementById("message");
+
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    subject.value = template.subject;
+    message.value = template.message;
+    dialog.showModal();
+  }));
+
+  document.getElementById("close").onclick = () => dialog.close();
+  document.getElementById("send").onclick = () => {
+    location.href = "mailto:" + contact.email +
+      "?subject=" + encodeURIComponent(subject.value) +
+      "&body=" + encodeURIComponent(message.value.replace(/\n/g, "\r\n"));
+  };
+
+  // Open all FAQ answers when printing or saving as PDF
+  addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script>
+</body>
+</html>
