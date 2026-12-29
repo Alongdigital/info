@@ -1,34 +1,54 @@
- document.getElementById("registerForm")
-      .addEventListener("submit", function(event) {
 
-        event.preventDefault();
+const API_URL = "https://script.google.com/macros/s/AKfycbxleStwgM-ob7vJYCS1P2BnsHmUSUz_jnJSWle5G4BaiEi2QcWTLXYkRDoikHt_ZSslXA/exec";
 
-        const password =
-          document.getElementById("password").value;
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-        const confirmPassword =
-          document.getElementById("confirmPassword").value;
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
 
-        if (password !== confirmPassword) {
-          alert("Passwords do not match.");
-          return;
-        }
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
+    return;
+  }
 
-        if (typeof grecaptcha === "undefined" ||
-            !grecaptcha.getResponse()) {
-          alert("Please complete the Google reCAPTCHA.");
-          return;
-        }
+  const captchaToken = grecaptcha.getResponse();
 
-        alert("Form validated. Backend registration is not connected yet.");
-      });
-  document.getElementById("year").textContent = new Date().getFullYear();
-}
-const terms = document.getElementById("terms");
+  if (!captchaToken) {
+    alert("Please complete Google reCAPTCHA.");
+    return;
+  }
 
-pages.forEach(page => {
-  const a = document.createElement("a");
-  a.href = page.link;
-  a.textContent = page.name;
-  terms.append(a, " ");
+  const btn = this.querySelector('[type="submit"]');
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "register",
+        fullName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        password,
+        confirmPassword,
+        captchaToken
+      })
+    });
+
+    const result = await res.json();
+
+    if (!result.success) throw new Error(result.message);
+
+    alert("Registration successful!");
+    this.reset();
+
+  } catch (error) {
+    alert(error.message || "Registration failed.");
+  } finally {
+    btn.disabled = false;
+    grecaptcha.reset();
+  }
 });
