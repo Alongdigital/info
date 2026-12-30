@@ -17,11 +17,14 @@ registerForm.addEventListener("submit", async function(event) {
     return;
   }
 
-  if (password.length < 12) {
-    alert("Password must contain at least 12 characters.");
-    return;
-  }
+  const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])(?=\S{8,}).+$/;
 
+if (!passwordRegex.test(password)) {
+  alert(
+    "Password must contain at least 8 characters, 1 uppercase letter, 1 number and 1 special character."
+  );
+  return;
+}
   if (typeof grecaptcha === "undefined") {
     alert("Google reCAPTCHA is still loading. Please wait.");
     return;
