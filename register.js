@@ -2,14 +2,43 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbxleStwgM-ob7vJYCS1P2BnsHmUSUz_jnJSWle5G4BaiEi2QcWTLXYkRDoikHt_ZSslXA/exec";
 
 const registerForm = document.getElementById("registerForm");
+const passwordInput = document.getElementById("password");
 
+// LIVE PASSWORD VALIDATION
+function updateRule(id, isValid) {
+  const element = document.getElementById(id);
+
+  if (!element) return;
+
+  const originalText = element.textContent.replace(/^[✔✖]\s*/, "");
+
+  element.classList.toggle("valid", isValid);
+  element.classList.toggle("invalid", !isValid);
+
+  element.textContent = (isValid ? "✔ " : "✖ ") + originalText;
+}
+
+function validatePassword(value) {
+  updateRule("rule-length", value.length >= 8);
+  updateRule("rule-uppercase", /[A-Z]/.test(value));
+  updateRule("rule-lowercase", /[a-z]/.test(value));
+  updateRule("rule-number", /[0-9]/.test(value));
+  updateRule("rule-special", /[^A-Za-z0-9\s]/.test(value));
+  updateRule("rule-space", !/\s/.test(value));
+}
+
+passwordInput.addEventListener("input", function () {
+  validatePassword(this.value);
+});
+
+// FORM SUBMISSION
 registerForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const mobile = document.getElementById("mob").value.trim();
-  const password = document.getElementById("password").value;
+  const password = passwordInput.value;
   const confirmPassword = document.getElementById("confirmPassword").value;
 
   if (password !== confirmPassword) {
@@ -17,14 +46,13 @@ registerForm.addEventListener("submit", async function(event) {
     return;
   }
 
-  const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])(?=\S{8,}).+$/;
+  const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/;
 
-if (!passwordRegex.test(password)) {
-  alert(
-    "Password must contain at least 8 characters, 1 uppercase letter, 1 number and 1 special character."
-  );
-  return;
-}
+  if (!passwordRegex.test(password)) {
+    alert("Password must contain all 6 required conditions.");
+    return;
+  }
+
   if (typeof grecaptcha === "undefined") {
     alert("Google reCAPTCHA is still loading. Please wait.");
     return;
@@ -57,29 +85,6 @@ if (!passwordRegex.test(password)) {
         captchaToken: captchaToken
       })
     });
-    const passwordInput = document.getElementById("password");
-
-passwordInput.addEventListener("input", function () {
-  const value = this.value;
-
-  updateRule("rule-length", value.length >= 8);
-  updateRule("rule-uppercase", /[A-Z]/.test(value));
-  updateRule("rule-lowercase", /[a-z]/.test(value));
-  updateRule("rule-number", /[0-9]/.test(value));
-  updateRule("rule-special", /[^A-Za-z0-9\s]/.test(value));
-  updateRule("rule-space", !/\s/.test(value));
-});
-
-function updateRule(id, isValid) {
-  const element = document.getElementById(id);
-
-  element.classList.toggle("valid", isValid);
-  element.classList.toggle("invalid", !isValid);
-
-  element.textContent =
-    (isValid ? "✔ " : "✖ ") +
-    element.textContent.replace(/^[✔✖]\s*/, "");
-}
 
     const result = await res.json();
 
@@ -89,16 +94,19 @@ function updateRule(id, isValid) {
 
     alert("Registration successful!");
     this.reset();
+    validatePassword("");
 
   } catch (error) {
     console.error("Registration error:", error);
     alert(error.message || "Registration failed.");
+
   } finally {
     btn.disabled = false;
     btn.textContent = "Create Account";
+
     if (typeof grecaptcha !== "undefined") {
-      grecaptcha.reset()
-        ;
+      grecaptc
+        ha.reset();
     }
   }
 });
