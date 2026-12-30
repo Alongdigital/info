@@ -57,6 +57,29 @@ if (!passwordRegex.test(password)) {
         captchaToken: captchaToken
       })
     });
+    const passwordInput = document.getElementById("password");
+
+passwordInput.addEventListener("input", function () {
+  const value = this.value;
+
+  updateRule("rule-length", value.length >= 8);
+  updateRule("rule-uppercase", /[A-Z]/.test(value));
+  updateRule("rule-lowercase", /[a-z]/.test(value));
+  updateRule("rule-number", /[0-9]/.test(value));
+  updateRule("rule-special", /[^A-Za-z0-9\s]/.test(value));
+  updateRule("rule-space", !/\s/.test(value));
+});
+
+function updateRule(id, isValid) {
+  const element = document.getElementById(id);
+
+  element.classList.toggle("valid", isValid);
+  element.classList.toggle("invalid", !isValid);
+
+  element.textContent =
+    (isValid ? "✔ " : "✖ ") +
+    element.textContent.replace(/^[✔✖]\s*/, "");
+}
 
     const result = await res.json();
 
