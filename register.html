@@ -50,15 +50,44 @@
       </div>
 
       <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Create a password"
-          minlength="8"
-          required
-        >
+  <label for="password">Password</label>
+
+  <input
+    type="password"
+    id="password"
+    name="password"
+    minlength="8"
+    autocomplete="new-password"
+    required
+  >
+
+  <div class="password-rules">
+
+    <p id="rule-length" class="invalid">
+      ✖ Minimum 8 characters
+    </p>
+
+    <p id="rule-uppercase" class="invalid">
+      ✖ One uppercase letter (A-Z)
+    </p>
+
+    <p id="rule-lowercase" class="invalid">
+      ✖ One lowercase letter (a-z)
+    </p>
+
+    <p id="rule-number" class="invalid">
+      ✖ One number (0-9)
+    </p>
+
+    <p id="rule-special" class="invalid">
+      ✖ One special character (@#$%&*! etc.)
+    </p>
+
+    <p id="rule-space" class="invalid">
+      ✖ No spaces allowed
+    </p>
+
+  </div>
       </div>
 
       <div class="form-group">
