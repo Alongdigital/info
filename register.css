@@ -89,6 +89,40 @@
       font-size: 14px;
       margin-top: 22px;
     }
+/* ==============================
+   PASSWORD LIVE VALIDATION
+============================== */
+
+.password-rules {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(128, 128, 128, 0.06);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.password-rules p {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 6px 0;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+/* Conditions Not Completed */
+.password-rules .invalid {
+  color: #e53935;
+}
+
+/* Conditions Completed */
+.password-rules .valid {
+  color: #16a34a;
+}
+
+/* Smooth icon transition */
+.password-rules p::first-letter {
+  font-weight: bold;
+}
   .footer {
     background: #0f172a;
     color: #ccc;
