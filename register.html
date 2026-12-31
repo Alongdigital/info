@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Create Account | AD Digilog auth</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef5ff, #f8faff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+      color: #17233c;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      padding: 32px 27px;
+      border-radius: 22px;
+      box-shadow: 0 15px 50px rgba(28, 70, 130, 0.12);
+      border: 1px solid #e6edfa;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .brand-logo {
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1769ff, #0645bd);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 auto 12px;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #152747;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #8190a8;
+      margin-top: 6px;
+    }
+
+    .heading {
+      margin-bottom: 22px;
+    }
+
+    .heading h2 {
+      font-size: 21px;
+      margin-bottom: 7px;
+      color: #172b4d;
+    }
+
+    .heading p {
+      font-size: 13px;
+      color: #8290a5;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #34445e;
+    }
+
+    .required {
+      color: #e04444;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dce5f2;
+      border-radius: 10px;
+      outline: none;
+      font-size: 13px;
+      color: #17233c;
+      background: #fbfdff;
+      transition: 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2674ff;
+      box-shadow: 0 0 0 3px rgba(38, 116, 255, 0.10);
+      background: white;
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .input-box input {
+      padding-right: 60px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: #1769ee;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .password-rules {
+      list-style: none;
+      margin-top: 11px;
+      padding: 11px 12px;
+      background: #f7faff;
+      border: 1px solid #e8effa;
+      border-radius: 9px;
+    }
+
+    .password-rules li {
+      font-size: 11px;
+      margin: 6px 0;
+      color: #7b8799;
+      transition: 0.2s;
+    }
+
+    .password-rules li.valid {
+      color: #15965a;
+      font-weight: 600;
+    }
+
+    .password-rules li.invalid {
+      color: #d34a4a;
+    }
+
+    .rule-icon {
+      display: inline-block;
+      width: 17px;
+      font-weight: 700;
+    }
+
+    .field-message {
+      font-size: 11px;
+      margin-top: 6px;
+      min-height: 14px;
+    }
+
+    .field-message.error {
+      color: #d43c3c;
+    }
+
+    .field-message.success {
+      color: #15965a;
+    }
+
+    .captcha-box {
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 18px 0;
+      font-size: 11px;
+      color: #65748b;
+      line-height: 1.6;
+    }
+
+    .terms input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #1769ff;
+    }
+
+    a {
+      color: #1769ee;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 11px;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #287aff, #0750d5);
+      box-shadow: 0 7px 18px rgba(20, 95, 225, 0.20);
+      transition: 0.2s;
+    }
+
+    .register-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .register-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .message.error {
+      display: block;
+      color: #c62828;
+      background: #fff0f0;
+    }
+
+    .message.success {
+      display: block;
+      color: #187342;
+      background: #edfff4;
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #8190a8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 23px;
+      color: #9aa7b9;
+      font-size: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 27px 19px;
+      }
+
+      .captcha-box {
+        transform-origin: left center;
+        transform: scale(0.90);
+        width: 111%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="register-container">
+
+    <div class="brand">
+      <div class="brand-logo">AD</div>
+      <h1>Along Digital</h1>
+      <p>AD Digilog auth · Create Your Account</p>
+    </div>
+
+    <div class="heading">
+      <h2>Create Account</h2>
+      <p>Fill in your details to get started.</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="fullName">
+          Full Name <span class="required">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          maxlength="80"
+          required
+        >
+      </div>
+
+      <!-- Mobile Number -->
+      <div class="form-group">
+        <label for="mobile">
+          Mobile Number <span class="required">*</span>
+        </label>
+
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="Enter 10-digit mobile number"
+          inputmode="numeric"
+          maxlength="10"
+          autocomplete="tel-national"
+          required
+        >
+
+        <div id="mobileMessage" class="field-message"></div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">
+          Email ID <span class="required">*</span>
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label for="gender">
+          Gender <span class="required">*</span>
+        </label>
+
+        <select id="gender" name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+
+      <!-- DOB -->
+      <div class="form-group">
+        <label for="dob">
+          Date of Birth <span class="required">*</span>
+        </label>
+
+        <input
+          type="date"
+          id="dob"
+          name="dob"
+          autocomplete="bday"
+          required
+        >
+
+        <div id="dobMessage" class="field-message"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">
+          Create Password <span class="required">*</span>
+        </label>
+
+        <div class="input-box">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a strong password"
+            autocomplete="new-password"
+            required
+          >
+
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="password"
+          >Show</button>
+        </div>
+
+        <ul class="password-rules">
+          <li id="ruleLength">
+            <span class="rule-icon">○</span>
+            At least 8 characters
+          </li>
+
+          <li id="ruleUpper">
+            <span class="rule-icon">○</span>
+            At least one uppercase letter (A-Z)
+          </li>
+
+          <li id="ruleLower">
+            <span class="rule-icon">○</span>
+            At least one lowercase letter (a-z)
+          </li>
+
+          <li id="ruleNumber">
+            <span class="rule-icon">○</span>
+            At least one number (0-9)
+          </li>
+
+          <li id="ruleSpecial">
+            <span class="rule-icon">○</span>
+            At least one special character
+          </li>
+        </ul>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">
+          Confirm Password <span class="required">*</span>
+        </label>
+
+        <div class="input-box">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            required
+          >
+
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="confirmPassword"
+          >Show</button>
+        </div>
+
+        <div id="confirmMessage" class="field-message"></div>
+      </div>
+
+      <!-- Google reCAPTCHA -->
+      <div class="captcha-box">
+        <div
+          class="g-recaptcha"
+          data-sitekey="YOUR_RECAPTCHA_SITE_KEY"
+        ></div>
+      </div>
+
+      <!-- Terms -->
+      <div class="terms">
+        <input
+          type="checkbox"
+          id="terms"
+          name="terms"
+          required
+        >
+
+        <label for="terms">
+          I agree to the
+          <a href="terms.html" target="_blank">Terms & Conditions</a>
+          and
+          <a href="privacy.html" target="_blank">Privacy Policy</a>.
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        class="register-btn"
+        id="registerBtn"
+      >
+        Create Account
+      </button>
+
+      <div
+        id="formMessage"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <div class="bottom-text">
+      Already have an account?
+      <a href="login.html">Login</a>
+    </div>
+
+    <div class="bottom-text">
+      <a href="../index.html">← Back to Home</a>
+    </div>
+
+    <div class="footer">
+      © 2026 Along Digital. All Rights Reserved.
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const formMessage = document.getElementById("formMessage");
+    const registerBtn = document.getElementById("registerBtn");
+
+    // Password visibility
+    document.querySelectorAll(".toggle-password").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.target);
+
+        const hidden = target.type === "password";
+
+        target.type = hidden ? "text" : "password";
+        button.textContent = hidden ? "Hide" : "Show";
+      });
+    });
+
+    // Password rules
+    const rules = {
+      ruleLength: value => value.length >= 8,
+      ruleUpper: value => /[A-Z]/.test(value),
+      ruleLower: value => /[a-z]/.test(value),
+      ruleNumber: value => /[0-9]/.test(value),
+      ruleSpecial: value => /[^A-Za-z0-9]/.test(value)
+    };
+
+    function checkPassword() {
+      const value = password.value;
+
+      let allValid = true;
+
+      Object.entries(rules).forEach(([id, test]) => {
+        const element = document.getElementById(id);
+        const valid = test(value);
+
+        element.classList.toggle("valid", valid);
+        element.classList.toggle("invalid", value.length > 0 && !valid);
+
+        element.querySelector(".rule-icon").textContent =
+          valid ? "✓" : "○";
+
+        if (!valid) allValid = false;
+      });
+
+      return allValid;
+    }
+
+    password.addEventListener("input", () => {
+      checkPassword();
+      checkConfirmPassword();
+    });
+
+    // Confirm password
+    function checkConfirmPassword() {
+      const msg = document.getElementById("confirmMessage");
+
+      if (!confirmPassword.value) {
+        msg.textContent = "";
+        msg.className = "field-message";
+        return false;
+      }
+
+      const match = password.value === confirmPassword.value;
+
+      msg.textContent = match
+        ? "Passwords match."
+        : "Passwords do not match.";
+
+      msg.className = match
+        ? "field-message success"
+        : "field-message error";
+
+      return match;
+    }
+
+    confirmPassword.addEventListener("input", checkConfirmPassword);
+
+    // Mobile validation
+    document.getElementById("mobile").addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+      const msg = document.getElementById("mobileMessage");
+
+      if (!this.value) {
+        msg.textContent = "";
+        return;
+      }
+
+      const valid = /^[6-9]\d{9}$/.test(this.value);
+
+      msg.textContent = valid
+        ? "Valid mobile number."
+        : "Enter a valid 10-digit Indian mobile number.";
+
+      msg.className = valid
+        ? "field-message success"
+        : "field-message error";
+    });
+
+    // DOB validation
+    const dobInput = document.getElementById("dob");
+
+    // Do not allow a future date.
+    dobInput.max = new Date().toISOString().split("T")[0];
+
+    dobInput.addEventListener("change", function () {
+      const msg = document.getElementById("dobMessage");
+
+      if (this.value && this.value > dobInput.max) {
+        msg.textContent = "Date of birth cannot be in the future.";
+        msg.className = "field-message error";
+      } else {
+        msg.textContent = "";
+      }
+    });
+
+    // Form submission validation
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      formMessage.className = "message";
+      formMessage.textContent = "";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const gender = document.getElementById("gender").value;
+      const dob = dobInput.value;
+
+      if (!fullName || !mobile || !email || !gender || !dob ||
+          !password.value || !confirmPassword.value) {
+        showMessage("Please complete all required fields.", "error");
+        return;
+      }
+
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        showMessage("Please enter a valid mobile number.", "error");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage("Please enter a valid email address.", "error");
+        return;
+      }
+
+      if (!checkPassword()) {
+        showMessage("Please fulfil all password requirements.", "error");
+        return;
+      }
+
+      if (!checkConfirmPassword()) {
+        showMessage("Your passwords do not match.", "error");
+        return;
+      }
+
+      if (dob > dobInput.max) {
+        showMessage("Please enter a valid date of birth.", "error");
+        return;
+      }
+
+      if (!document.getElementById("terms").checked) {
+        showMessage("Please accept Terms & Conditions.", "error");
+        return;
+      }
+
+      if (typeof grecaptcha === "undefined" ||
+          !grecaptcha.getResponse()) {
+        showMessage("Please complete the reCAPTCHA verification.", "error");
+        return;
+      }
+
+      // Backend connection will be added in the next step.
+      showMessage(
+        "Validation successful. Backend connection is pending.",
+        "success"
+      );
+    });
+
+    function showMessage(text, type) {
+      formMessage.textContent = text;
+      formMessage.className = "message " + type;
+    }
+  </script>
+
+</body>
+</html>

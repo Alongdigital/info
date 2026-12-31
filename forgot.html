@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0759d5">
+
+  <title>Account Recovery | Along Digital</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eaf3ff, #f7faff);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 470px;
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0, 60, 130, 0.12);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 27px;
+      font-weight: 800;
+      color: #0759d5;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    h2 {
+      text-align: center;
+      color: #172b4d;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #667085;
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #26364b;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5deea;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      color: #222;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0759d5;
+      box-shadow: 0 0 0 3px rgba(7, 89, 213, 0.09);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 115px;
+      line-height: 1.5;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #858585;
+      margin-top: 6px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      padding: 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0759d5, #3989ff);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(7, 89, 213, 0.2);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 23px;
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    .links a {
+      color: #0759d5;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 5px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      color: #999;
+      font-size: 11px;
+      margin-top: 22px;
+    }
+
+    @media(max-width: 400px) {
+      .container {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">ALONG DIGITAL</div>
+
+    <div class="subtitle">
+      Your digital account assistance portal
+    </div>
+
+    <h2>Forgot Password?</h2>
+
+    <p class="info">
+      Submit your account recovery request.
+      Our administration team will review your details.
+    </p>
+
+    <form id="forgotForm">
+
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Registered Mobile Number *</label>
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="Enter registered mobile number"
+          inputmode="numeric"
+          maxlength="10"
+          pattern="[6-9][0-9]{9}"
+          required
+        >
+        <p class="hint">
+          Enter the mobile number linked to your account.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Registered Email Address *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter registered email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="requestType">What do you want? *</label>
+
+        <select id="requestType" name="requestType" required>
+          <option value="">Select your preferred method</option>
+          <option value="Standard Message">Standard Message</option>
+          <option value="WhatsApp Message">WhatsApp Message</option>
+          <option value="Email">Email</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="issue">Describe Your Issue *</label>
+
+        <textarea
+          id="issue"
+          name="issue"
+          placeholder="Describe your account or password recovery issue in detail..."
+          minlength="10"
+          maxlength="1000"
+          required
+        ></textarea>
+
+        <p class="hint">
+          Minimum 10 characters. Maximum 1000 characters.
+        </p>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Submit Recovery Request
+      </button>
+
+    </form>
+
+    <div class="links">
+      <a href="login.html">Login</a> |
+      <a href="register.html">Register</a> |
+      <a href="../index.html">Home</a>
+    </div>
+
+    <div class="footer">
+      © 2026 Along Digital. All Rights Reserved.
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("forgotForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      alert(
+        "Your form details are valid. Backend connection is pending."
+      );
+    });
+  </script>
+
+</body>
+</html>
